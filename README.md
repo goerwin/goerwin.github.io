@@ -5,8 +5,8 @@ Personal website built with [Next.js](https://nextjs.org/), [React](https://reac
 ## Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -15,12 +15,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Build for production (includes CV PDF generation) |
-| `npm run lint` | Check with Biome |
-| `npm run lint:fix` | Auto-fix lint issues |
-| `npm run format` | Format with Biome |
+| `pnpm run dev` | Start dev server |
+| `pnpm run ci` | Lint, build the site and the CV PDF, and type check, as CI does |
+| `pnpm run build` | Build the site into `out/` |
+| `pnpm run build-cv-pdf` | Generate the CV PDF from the built site |
+| `pnpm run lint` | Check with Biome |
+| `pnpm run lint:fix` | Auto-fix lint issues |
 
 ## Deployment
 
-Pushes to `main` trigger a [GitHub Actions workflow](.github/workflows/deploy.yml) that builds the site and deploys the `out/` folder to [GitHub Pages](https://pages.github.com/).
+Pushes to `main` trigger a [GitHub Actions workflow](.github/workflows/site.yml) that builds the site and deploys the `out/` folder to [GitHub Pages](https://pages.github.com/).

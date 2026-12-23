@@ -2,7 +2,9 @@
   "name": "website",
   "version": "1.2.0",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
+    "ci": "pnpm run lint && pnpm run build && pnpm run build-cv-pdf && pnpm run typecheck",
     "clean": "rm -rf node_modules && rm -rf .next && rm -rf out",
     "dev": "next dev",
     "start": "next start",
@@ -25,15 +27,6 @@
     "slugify": "^1.6.9",
     "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"
-  },
-  "allowScripts": {
-    "puppeteer": true,
-    "sharp": true
-  },
-  "overrides": {
-    "next": {
-      "postcss": "8.5.17"
-    }
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.3",
