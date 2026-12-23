@@ -7,7 +7,12 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!!src/app/apps/grider/**/*.css", "!src/assets/logo.svg"]
+    "includes": [
+      "**",
+      "!!src/app/apps/grider/**/*.css",
+      "!src/assets/logo.svg",
+      "!**/*.md"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -23,7 +28,7 @@
         "noUnusedImports": "error"
       },
       "nursery": {
-        "useSortedClasses": "error"
+        "useTailwindSortedClasses": "error"
       }
     }
   },

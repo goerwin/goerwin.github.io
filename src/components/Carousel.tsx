@@ -51,7 +51,7 @@ export default function Carousel(props: Props) {
         <>
           <button
             type="button"
-            className="absolute top-1/2 left-2 z-20 mt--5 text-10 text-gray-400 leading-none hover:scale-110"
+            className="mt--5 text-10 absolute top-1/2 left-2 z-20 leading-none text-gray-400 hover:scale-110"
             aria-label="previous"
             onClick={() => {
               removeInterval();
@@ -63,7 +63,7 @@ export default function Carousel(props: Props) {
 
           <button
             type="button"
-            className="absolute top-1/2 right-2 z-20 mt--5 text-10 text-gray-400 leading-none hover:scale-110"
+            className="mt--5 text-10 absolute top-1/2 right-2 z-20 leading-none text-gray-400 hover:scale-110"
             aria-label="next"
             onClick={() => {
               removeInterval();

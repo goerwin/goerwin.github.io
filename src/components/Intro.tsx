@@ -54,7 +54,7 @@ export default function Intro(props: Props) {
       </div>
 
       <motion.h1
-        className="!leading-normal mt-4 mb-10 px-4 font-medium text-2xl sm:text-4xl"
+        className="mt-4 mb-10 px-4 text-2xl !leading-normal font-medium sm:text-4xl"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -62,7 +62,7 @@ export default function Intro(props: Props) {
       </motion.h1>
 
       <motion.div
-        className="flex flex-col items-center justify-center gap-4 px-4 font-medium text-lg sm:flex-row"
+        className="flex flex-col items-center justify-center gap-4 px-4 text-lg font-medium sm:flex-row"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}

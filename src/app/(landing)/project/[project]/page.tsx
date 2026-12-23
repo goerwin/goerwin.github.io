@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="mx-auto flex max-w-232 flex-col items-center px-4 pt-32 text-center">
-      <h1 className="font-bold text-4xl">{project.name}</h1>
+      <h1 className="text-4xl font-bold">{project.name}</h1>
       <p>{project.company}</p>
       <p className="mt-4">{project.description}</p>
       {project.images ? (
@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
         <ReactMarkdown>{project.content}</ReactMarkdown>
       </div>
 
-      <h2 className="mt-10 mb-4 font-bold text-2xl">Skills</h2>
+      <h2 className="mt-10 mb-4 text-2xl font-bold">Skills</h2>
       <TagList tags={project.skills.map((name) => ({ label: name }))} />
     </main>
   );
