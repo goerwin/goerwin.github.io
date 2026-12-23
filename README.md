@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm run dev` | Start dev server |
 | `pnpm run ci` | Lint, build the site and the CV PDF, and type check, as CI does |
 | `pnpm run build` | Build the site into `out/` |
-| `pnpm run build-cv-pdf` | Generate the CV PDF from the built site |
+| `pnpm run build-cv-pdf` | Generate the CV PDF from the built site, using your installed Google Chrome |
 | `pnpm run lint` | Check with Biome |
 | `pnpm run lint:fix` | Auto-fix lint issues |
 
