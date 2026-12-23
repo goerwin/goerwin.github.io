@@ -7,7 +7,6 @@ import Carousel from '@/components/Carousel';
 import TagList from '@/components/TagList';
 import { getProjects } from '@/utils/content';
 
-// todo: add the grider page from goerwin.co/grider
 // todo: move expenser app to also a page in here
 
 type Props = {
