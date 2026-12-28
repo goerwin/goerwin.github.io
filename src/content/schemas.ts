@@ -5,7 +5,7 @@ const dateSchema = z.unknown().pipe(z.coerce.date());
 
 export const LanguageSchema = z.object({ name: z.string(), level: z.string() });
 
-export const GeneralGrayMatterSchema = z
+export const GeneralContentSchema = z
   .object({ content: z.string() })
   .passthrough();
 

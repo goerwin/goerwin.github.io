@@ -1,32 +1,42 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import grayMatter from 'gray-matter';
+import { parse } from 'yaml';
 import {
   ExperiencesSchema,
-  GeneralGrayMatterSchema,
+  GeneralContentSchema,
   InfoSchema,
   ProjectsSchema,
 } from '@/content/schemas';
 
 const contentsDir = path.join(process.cwd(), 'src/content');
 
+// Splits a content file into its settings (the YAML between the "---" lines) and its text.
+function parseContentFile(fileStr: string) {
+  const match = /^---\r?\n(.*?)\r?\n---(?:\r?\n|$)(.*)$/s.exec(fileStr);
+
+  return {
+    data: match?.[1] ? parse(match[1]) : {},
+    content: match?.[2] ?? fileStr,
+  };
+}
+
 export async function getInfo() {
   const fileStr = await readFile(path.join(contentsDir, 'info.md'), 'utf-8');
-  const grayMatterFile = grayMatter(fileStr);
+  const contentFile = parseContentFile(fileStr);
 
   return InfoSchema.parse({
-    ...grayMatterFile.data,
-    content: grayMatterFile.content,
+    ...contentFile.data,
+    content: contentFile.content,
   });
 }
 
 export async function getAbout() {
   const fileStr = await readFile(path.join(contentsDir, 'about.md'), 'utf-8');
-  const grayMatterFile = grayMatter(fileStr);
+  const contentFile = parseContentFile(fileStr);
 
-  return GeneralGrayMatterSchema.parse({
-    ...grayMatterFile.data,
-    content: grayMatterFile.content,
+  return GeneralContentSchema.parse({
+    ...contentFile.data,
+    content: contentFile.content,
   });
 }
 
@@ -35,8 +45,8 @@ export async function getExperiences() {
     path.join(contentsDir, 'experiences.md'),
     'utf-8',
   );
-  const grayMatterFile = grayMatter(fileStr);
-  return ExperiencesSchema.parse(grayMatterFile.data.experiences);
+  const contentFile = parseContentFile(fileStr);
+  return ExperiencesSchema.parse(contentFile.data.experiences);
 }
 
 function getSlug(name: string) {
@@ -62,12 +72,12 @@ async function getProjectFiles() {
 
 async function getProject(fullPath: string) {
   const projectStr = await readFile(fullPath, 'utf-8');
-  const grayMatterParsedProject = grayMatter(projectStr);
+  const projectFile = parseContentFile(projectStr);
 
   return {
-    ...grayMatterParsedProject.data,
-    slug: getSlug(grayMatterParsedProject.data.name),
-    content: grayMatterParsedProject.content,
+    ...projectFile.data,
+    slug: getSlug(projectFile.data.name),
+    content: projectFile.content,
   };
 }
 
