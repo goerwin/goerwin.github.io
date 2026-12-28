@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 
 export interface Props {
+  id?: string;
   children?: ReactNode;
   title: string;
   subtitle: string;
@@ -12,7 +13,7 @@ export interface Props {
 
 export default function ExperienceBox(props: Props) {
   return (
-    <div className="experience-box">
+    <div className="experience-box" id={props.id}>
       <h2>
         {props.title} — <span>{props.subtitle}</span>
       </h2>

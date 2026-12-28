@@ -12,10 +12,6 @@ export const GeneralContentSchema = z
 export const InfoSchema = z.object({
   name: z.string(),
   image: z.string(),
-  birthplace: z.string(),
-  birthdate: z.string(),
-  phone: z.string(),
-  email: z.string(),
   github: z.string(),
   linkedin: z.string(),
   website: z.string(),
@@ -89,16 +85,12 @@ export const WorkExperienceSchema = z.object({
   endDate: dateSchema.optional(),
 });
 
-export type WorkExperience = z.infer<typeof WorkExperienceSchema>;
-
 export const EducationExperienceSchema = WorkExperienceSchema.omit({
   position: true,
 }).extend({
   type: z.literal('education'),
   title: z.string(),
 });
-
-export type EducationExperience = z.infer<typeof EducationExperienceSchema>;
 
 export const ExperiencesSchema = z.array(
   z.union([WorkExperienceSchema, EducationExperienceSchema]),

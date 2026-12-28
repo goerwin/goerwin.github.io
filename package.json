@@ -4,16 +4,19 @@
   "private": true,
   "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "ci": "pnpm run lint && pnpm run build && pnpm run build-cv-pdf && pnpm run typecheck",
+    "ci": "pnpm run lint && pnpm run build && pnpm run build-cv-pdf && pnpm run check-private && pnpm run typecheck && pnpm run test",
     "clean": "rm -rf node_modules && rm -rf .next && rm -rf out",
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
-    "build-cv-pdf": "node ./cv-pdf-generator.mts",
+    "build-cv-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./cv-pdf-generator.mts",
+    "cv:full": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./cv-pdf-generator.mts --full",
+    "check-private": "node ./privacy/check-site.mts",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "test": "echo 'No tests...'",
-    "typecheck": "tsc --noEmit"
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -28,6 +31,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
+    "pdfjs-dist": "^6.5.438",
     "puppeteer-core": "^26.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",

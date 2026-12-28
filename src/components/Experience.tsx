@@ -2,7 +2,6 @@ import { LuGraduationCap } from 'react-icons/lu';
 import { MdBusinessCenter } from 'react-icons/md';
 import SectionTitle from '@/components/SectionTitle';
 import { getExperiences } from '@/utils/content';
-import { getDateRange } from '@/utils/date';
 
 export default async function Experience() {
   const experiences = await getExperiences();
@@ -14,7 +13,7 @@ export default async function Experience() {
       <div className='relative pt-8 pb-1 before:absolute before:top-0 before:left-[calc(var(--spacing-timeline-icon-size)/2)] before:-z-10 before:ml-[-2px] before:h-full before:w-1 before:rounded-lg before:bg-gray-200 before:content-[""] md:before:left-1/2'>
         {experiences.map((it) => (
           <div
-            key={`${it.company}-${it.startDate}`}
+            key={it.id}
             className="group mb-10 grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto_1fr] [&>*]:row-span-full"
           >
             <div className="relative ml-4 rounded border border-gray-300 bg-gray-200/50 p-4 md:mr-auto md:group-odd:mr-8 md:group-odd:ml-auto md:group-even:col-start-3 md:group-even:ml-8 dark:border-gray-700 dark:bg-gray-900">
@@ -27,9 +26,6 @@ export default async function Experience() {
                 {it.company}
                 <span className="italic opacity-70"> - {it.location}</span>
               </h4>
-              <h4 className="text-sm font-normal italic opacity-70 md:hidden">
-                {getDateRange(it.startDate, it.endDate)}
-              </h4>
               <p className="mt-1">{it.description}</p>
             </div>
 
@@ -39,10 +35,6 @@ export default async function Experience() {
               ) : (
                 <MdBusinessCenter />
               )}
-            </div>
-
-            <div className="h-timeline-icon-size hidden items-center text-gray-600 italic group-odd:ml-2 group-even:col-start-1 group-even:mr-2 group-even:justify-self-end md:flex dark:text-gray-400">
-              {getDateRange(it.startDate, it.endDate)}
             </div>
           </div>
         ))}

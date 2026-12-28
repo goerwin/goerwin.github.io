@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
-import type { EducationExperience, WorkExperience } from '@/content/schemas';
 import {
   getAbout,
   getExperiences,
   getInfo,
   getProjects,
 } from '@/utils/content';
-import { getDateRange } from '@/utils/date';
 import ExperienceBox from './ExperienceBox';
 import { getImageDataUrl, getResetStyles, getStyles } from './utils';
 
@@ -38,11 +36,11 @@ export default async function CVPage() {
     });
 
   const workExperiences = [...experiences]
-    .filter((it): it is WorkExperience => it.type === 'work')
+    .filter((it) => it.type === 'work')
     .reverse();
 
   const educationExperiences = [...experiences]
-    .filter((it): it is EducationExperience => it.type === 'education')
+    .filter((it) => it.type === 'education')
     .reverse();
 
   const photoUrl = await getImageDataUrl(info.image, 'data:image/png');
@@ -74,21 +72,7 @@ export default async function CVPage() {
 
           <div className="cv-container-header-info">
             <h2>{info.name}</h2>
-            <p>
-              <b>Birthplace: </b>
-              {info.birthplace}
-            </p>
-            <p>
-              <b>Birthdate: </b>
-              {info.birthdate}
-            </p>
-            <p>
-              <b>Phone: </b>
-              <a href={`tel:${info.phone}`}>{info.phone}</a>
-            </p>
             <p style={{ fontWeight: 'bold' }}>
-              <a href={`mailto:${info.email}`}>{info.email}</a>
-              <span> 💻 </span>
               <a href={info.website}>{beautifyUrl(info.website)}</a>
             </p>
 
@@ -136,11 +120,12 @@ export default async function CVPage() {
           <h1>Education</h1>
           {educationExperiences.map((it) => (
             <ExperienceBox
-              key={`${it.company}-${it.startDate}`}
+              key={it.id}
+              id={it.id}
               title={it.company}
               subtitle={it.title}
               link={it.link}
-              items={[it.location, getDateRange(it.startDate, it.endDate)]}
+              items={[it.location]}
             />
           ))}
         </section>
@@ -150,11 +135,12 @@ export default async function CVPage() {
 
           {workExperiences.map((it) => (
             <ExperienceBox
-              key={`${it.company}-${it.startDate}`}
+              key={it.id}
+              id={it.id}
               title={it.company}
               subtitle={it.position}
               link={it.link}
-              items={[it.location, getDateRange(it.startDate, it.endDate)]}
+              items={[it.location]}
             />
           ))}
         </section>

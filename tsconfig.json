@@ -41,6 +41,7 @@
     // Next.js adds these on build when they're missing
     "allowJs": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "incremental": true,
     "esModuleInterop": true,
     "moduleResolution": "bundler",

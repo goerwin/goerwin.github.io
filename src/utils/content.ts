@@ -46,7 +46,13 @@ export async function getExperiences() {
     'utf-8',
   );
   const contentFile = parseContentFile(fileStr);
-  return ExperiencesSchema.parse(contentFile.data.experiences);
+  const experiences = ExperiencesSchema.parse(contentFile.data.experiences);
+
+  // The dates are dropped here so no public page can show them. Only the full CV has them.
+  return experiences.map(({ startDate, endDate, ...rest }, index) => ({
+    ...rest,
+    id: `experience-${index}`,
+  }));
 }
 
 function getSlug(name: string) {
