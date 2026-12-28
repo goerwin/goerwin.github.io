@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { twMerge } from 'tailwind-merge';
 
 type GetPaginationInfoProps<T> = {
   getItemsFn: () => Promise<T[]>;
@@ -39,10 +38,11 @@ export default async function Pagination(props: Props) {
           // biome-ignore lint/suspicious/noArrayIndexKey: Synthetic array for pagination, index is the only unique identifier.
           key={idx}
           href={`${props.basePathname}/${idx === 0 ? '' : `${idx + 1}`}`}
-          className={twMerge(
-            'rounded-full bg-gray-400/50 px-4 py-2 text-gray-600 dark:text-white',
-            props.activepageIdx === idx && 'bg-red-500 text-white',
-          )}
+          className={`rounded-full px-4 py-2 dark:text-white ${
+            props.activepageIdx === idx
+              ? 'bg-red-500 text-white'
+              : 'bg-gray-400/50 text-gray-600'
+          }`}
         >
           {idx + 1}
         </Link>

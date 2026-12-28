@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       ) : (
         <div className="my-14 h-16 w-1 rounded-full bg-gray-400" />
       )}
-      <div className="prose lg:prose-xl mt-16 text-left dark:text-gray-100">
+      <div className="project-content mt-16 text-left dark:text-gray-100">
         <ReactMarkdown>{project.content}</ReactMarkdown>
       </div>
 

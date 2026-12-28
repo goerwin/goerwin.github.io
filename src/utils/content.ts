@@ -1,7 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import grayMatter from 'gray-matter';
-import slugify from 'slugify';
 import {
   ExperiencesSchema,
   GeneralGrayMatterSchema,
@@ -40,6 +39,15 @@ export async function getExperiences() {
   return ExperiencesSchema.parse(grayMatterFile.data.experiences);
 }
 
+function getSlug(name: string) {
+  return name
+    .normalize('NFD') // splits accents from letters, so only the accent is dropped
+    .toLowerCase()
+    .replace(/[^\w\s.()'-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
 async function getProjectFiles() {
   const projectsContentDir = path.join(contentsDir, 'projects');
   const fileNames = await readdir(projectsContentDir);
@@ -58,7 +66,7 @@ async function getProject(fullPath: string) {
 
   return {
     ...grayMatterParsedProject.data,
-    slug: slugify(grayMatterParsedProject.data?.name, { lower: true }),
+    slug: getSlug(grayMatterParsedProject.data.name),
     content: grayMatterParsedProject.content,
   };
 }

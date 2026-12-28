@@ -8,7 +8,6 @@ import {
   useState,
 } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { twMerge } from 'tailwind-merge';
 
 export interface Props {
   duration?: number;
@@ -84,10 +83,9 @@ export default function Carousel(props: Props) {
                   setActiveSlide(idx);
                   removeInterval();
                 }}
-                className={twMerge(
-                  'pointer-events-none h-4 w-4 rounded-full border-4 border-white/40 bg-gray-900 transition-all duration-300 sm:pointer-events-auto',
-                  activeSlide === idx && 'border-white',
-                )}
+                className={`pointer-events-none h-4 w-4 rounded-full border-4 bg-gray-900 transition-all duration-300 sm:pointer-events-auto ${
+                  activeSlide === idx ? 'border-white' : 'border-white/40'
+                }`}
               />
             ))}
           </div>

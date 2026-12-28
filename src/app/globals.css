@@ -1,9 +1,136 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --spacing-timeline-icon-size: 60px;
   --spacing-timeline-arrow-height: 8px;
+
+  /* These bounce a little, like a spring. */
+  --ease-rise: linear(
+    0,
+    0.125,
+    0.39,
+    0.67,
+    0.895,
+    1.039,
+    1.107,
+    1.119,
+    1.099,
+    1.066,
+    1.033,
+    1.008,
+    0.993,
+    0.986,
+    0.986,
+    0.989,
+    0.993,
+    0.997,
+    1
+  );
+  --ease-wave: linear(
+    0,
+    0.13,
+    0.417,
+    0.731,
+    0.986,
+    1.144,
+    1.205,
+    1.193,
+    1.14,
+    1.074,
+    1.016,
+    0.977,
+    0.959,
+    0.958,
+    0.967,
+    0.981,
+    0.994,
+    1.003,
+    1.008,
+    1.009,
+    1.007,
+    1
+  );
+
+  --animate-pop: pop 200ms ease-in-out backwards;
+  --animate-wave: pop 1050ms var(--ease-wave) 100ms backwards;
+  --animate-rise:
+    fade 300ms cubic-bezier(0.25, 0.1, 0.35, 1) backwards,
+    rise 450ms var(--ease-rise) backwards;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(100px);
+    }
+  }
+}
+
+@layer components {
+  /* Text of a project page, which comes from Markdown. */
+  .project-content {
+    max-width: 65ch;
+    color: var(--color-gray-700);
+    font-size: 1rem;
+    line-height: 1.75;
+
+    p,
+    ul {
+      margin-block: 1.25em;
+    }
+
+    ul {
+      padding-inline-start: 1.625em;
+      list-style-type: disc;
+    }
+
+    li {
+      margin-block: 0.5em;
+      padding-inline-start: 0.375em;
+
+      &::marker {
+        color: var(--color-gray-300);
+      }
+    }
+
+    @variant lg {
+      font-size: 1.25rem;
+      line-height: 1.8;
+
+      p,
+      ul {
+        margin-block: 1.2em;
+      }
+
+      ul {
+        padding-inline-start: 1.6em;
+      }
+
+      li {
+        margin-block: 0.6em;
+        padding-inline-start: 0.4em;
+      }
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
 }

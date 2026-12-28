@@ -1,3 +1,0 @@
-overrides:
-  # typography pins 6.0.10, which has known security issues. Remove once it ships 6.1.6 or newer.
-  "@tailwindcss/typography>postcss-selector-parser": ^6.1.6

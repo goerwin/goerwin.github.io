@@ -9,12 +9,7 @@ import {
 } from '@/utils/content';
 import { getDateRange } from '@/utils/date';
 import ExperienceBox from './ExperienceBox';
-import {
-  getImageInfo,
-  getImageSizeForContainer,
-  getResetStyles,
-  getStyles,
-} from './utils';
+import { getImageDataUrl, getResetStyles, getStyles } from './utils';
 
 function beautifyUrl(url: string) {
   return url.replace(/https:\/\/(www\.)?/, '');
@@ -50,15 +45,8 @@ export default async function CVPage() {
     .filter((it): it is EducationExperience => it.type === 'education')
     .reverse();
 
-  const mainImageInfo = await getImageInfo(info.image, 'data:image/png');
-  const imgContainerW = 200;
-  const imgContainerH = 200;
-  const imgSizeForContainer = getImageSizeForContainer(
-    imgContainerW,
-    imgContainerH,
-    mainImageInfo.width,
-    mainImageInfo.height,
-  );
+  const photoUrl = await getImageDataUrl(info.image, 'data:image/png');
+  const photoSize = 200;
 
   return (
     <>
@@ -73,17 +61,14 @@ export default async function CVPage() {
         <section className="cv-container-header">
           <div
             className="cv-container-header-image-container"
-            style={{ width: imgContainerW, height: imgContainerH }}
+            style={{ width: photoSize, height: photoSize }}
           >
             <Image
               alt="Profile picture"
-              width={imgSizeForContainer.width}
-              height={imgSizeForContainer.height}
-              src={mainImageInfo.base64}
-              style={{
-                marginLeft: imgSizeForContainer.offsetX,
-                marginTop: imgSizeForContainer.offsetY,
-              }}
+              width={photoSize}
+              height={photoSize}
+              src={photoUrl}
+              style={{ height: photoSize, objectFit: 'cover' }}
             />
           </div>
 
