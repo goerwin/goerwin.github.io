@@ -39,3 +39,8 @@ export async function getProjects() {
     (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
   );
 }
+
+/** The same name on two pages tells the browser it's the same thing. */
+export function getTransitionName(projectId: string) {
+  return `view-transition-name: project-${projectId.replace(/[^\w-]/g, '_')}`;
+}

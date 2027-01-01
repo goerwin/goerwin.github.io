@@ -3,6 +3,9 @@ import Layout from '@/layouts/Layout.astro';
 ---
 
 <Layout title="Page not found">
-  <h1 class="text-2xl font-medium">This page doesn't exist</h1>
-  <p class="text-dim mt-6"><a href="/" class="link">Go to the home page</a></p>
+  <p aria-hidden="true" class="text-8xl font-extralight">{'{ }'}</p>
+  <h1 class="mt-8 text-2xl font-medium">Nothing in here</h1>
+  <p class="text-dim mt-2">
+    This page doesn't exist. <a href="/" class="link">Go to the home page</a>
+  </p>
 </Layout>

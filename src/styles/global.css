@@ -10,6 +10,31 @@
   --color-line: light-dark(#dededc, #29292b);
 }
 
+/* When a page opens, only the project's name moves, to its new place. The rest
+   changes at once, so it can be clicked right away. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  :root {
+    view-transition-name: none;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  /* names of the other projects, which are only on one of the two pages */
+  ::view-transition-old(*):only-child {
+    display: none;
+  }
+
+  ::view-transition-new(*):only-child {
+    animation: none;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
@@ -19,6 +44,11 @@
     }
   }
 
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 4px;
@@ -26,15 +56,95 @@
 }
 
 @layer components {
+  /* Pointing at a link draws a dark line over its light one, left to right. */
   .link,
   .project-content a {
-    text-decoration: underline;
-    text-decoration-color: var(--color-line);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+    --light-line: var(--color-line);
 
-    &:hover {
-      text-decoration-color: currentColor;
+    background:
+      linear-gradient(currentColor 0 0) 100% 100% / 0 1px no-repeat content-box,
+      linear-gradient(var(--light-line) 0 0) 0 100% / 100% 1px no-repeat
+      content-box;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-size 0.3s ease-out;
+    }
+
+    &:is(:hover, :focus-visible) {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
+  }
+
+  /* Pointing at a project dims the others. */
+  .project-row {
+    transition: opacity 0.2s;
+
+    @media (hover: hover) {
+      .projects:has(.project-row:hover) &:not(:hover) {
+        opacity: 0.45;
+      }
+    }
+  }
+
+  /* More projects fade in. */
+  details::details-content {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  details[open]::details-content {
+    opacity: 1;
+  }
+
+  /* The braces of the logo open around a project's name. */
+  .project-name {
+    display: inline-block;
+
+    &::before,
+    &::after {
+      position: absolute;
+      opacity: 0;
+      font-weight: 300;
+    }
+
+    &::before {
+      content: "{" / "";
+      margin-left: -0.75em;
+      translate: 0.5em;
+    }
+
+    &::after {
+      content: "}" / "";
+      margin-left: 0.3em;
+      translate: -0.5em;
+    }
+
+    + * {
+      translate: 0;
+    }
+
+    &,
+    &::before,
+    &::after,
+    + * {
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          opacity 0.2s,
+          translate 0.2s;
+      }
+    }
+
+    .project-row:is(:hover, :focus-visible) & {
+      &::before,
+      &::after {
+        opacity: 1;
+        translate: 0;
+      }
+
+      + * {
+        translate: 1em;
+      }
     }
   }
 

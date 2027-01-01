@@ -52,7 +52,7 @@ const projects = await getProjects();
                     href={it.link}
                     target="_blank"
                     rel="noopener"
-                    class="link py-2 decoration-transparent"
+                    class="link py-2 [--light-line:transparent]"
                   >
                     {it.company}
                   </a>
@@ -69,7 +69,7 @@ const projects = await getProjects();
     </ul>
   </section>
 
-  <section class="mt-16">
+  <section class="projects mt-16">
     <h2 class="text-dim mb-3">Projects</h2>
     {projects.slice(0, visibleProjects).map((it) => <ProjectRow project={it} />)}
 

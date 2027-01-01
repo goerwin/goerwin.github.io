@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import { getFile, getProjects } from '@/utils/content';
+import { getFile, getProjects, getTransitionName } from '@/utils/content';
 import { getDateRange } from '@/utils/date';
 
 // todo: move expenser app to also a page in here
@@ -24,7 +24,7 @@ const { data: info } = await getFile('info');
   <a href="/" class="link text-dim">{info.shortName}</a>
 
   <h1 class="mt-10 text-2xl leading-snug font-medium text-balance">
-    {data.name}{' '}
+    <span class="inline-block" style={getTransitionName(project.id)}>{data.name}</span>{' '}
     <span class="text-dim text-base font-normal italic">
       {data.company}
     </span>
