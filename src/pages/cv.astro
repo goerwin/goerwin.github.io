@@ -5,6 +5,7 @@ import ExperienceBox from '@/components/ExperienceBox.astro';
 import styles from '@/styles/cv.css?raw';
 import resetStyles from '@/styles/cv-reset.css?raw';
 import { getExperiences, getFile, getProjects } from '@/utils/content';
+import { getDateRange } from '@/utils/date';
 
 const beautifyUrl = (url: string) => url.replace(/https:\/\/(www\.)?/, '');
 
@@ -106,6 +107,7 @@ const skills = [...skillCounts].sort((a, b) => b[1] - a[1]);
                   subtitle={it.position}
                   link={it.link}
                   text={it.location}
+                  dates={it.dates}
                 />
               ),
           )
@@ -120,6 +122,7 @@ const skills = [...skillCounts].sort((a, b) => b[1] - a[1]);
               title={data.name}
               subtitle={data.company}
               text={data.description}
+              dates={getDateRange(data.startDate, data.endDate)}
             >
               <Content />
             </ExperienceBox>

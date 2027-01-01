@@ -18,7 +18,7 @@ const { id, data } = Astro.props.project;
       <span class="text-dim text-sm italic">{data.company}</span>
     </h3>
     <p class="text-dim shrink-0">
-      {getDateRange(data.startDate, data.endDate, 'short')}
+      {getDateRange(data.startDate, data.endDate)}
     </p>
   </div>
   <p class="text-dim text-pretty">{data.summary}</p>

@@ -27,7 +27,7 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ## Full CV
 
-The public CV leaves out the phone, email, and job and degree dates. `pnpm run cv:full` makes a PDF that has them, in `~/Documents/CV/`.
+The public CV leaves out the phone, email and degree dates. `pnpm run cv:full` makes a PDF that has them, in `~/Documents/CV/`.
 
 The phone and email come from `~/.config/goerwin-cv/private.json`. If it doesn't exist, the command creates it and prints a link to it, so you can fill it in and run the command again. The dates come from `src/content/experiences.md`, which is public in this repo.
 

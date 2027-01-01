@@ -14,13 +14,12 @@ export async function getFile<Name extends 'info' | 'about' | 'experiences'>(
 export async function getExperiences() {
   const { data } = await getFile('experiences');
 
-  // Public pages only get the month and year of jobs. Only the full CV has the rest.
+  // Public pages only get the month and year of jobs. Only the full CV has the degree dates.
   return data.experiences
     .map(({ startDate, endDate, ...rest }, index) => ({
       ...rest,
       id: `experience-${index}`,
-      dates:
-        rest.type === 'work' ? getDateRange(startDate, endDate, 'short') : '',
+      dates: rest.type === 'work' ? getDateRange(startDate, endDate) : '',
     }))
     .reverse();
 }

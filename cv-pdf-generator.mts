@@ -18,12 +18,15 @@ const outDir = path.join(rootDir, 'out');
 const pdfName = 'Erwin_Gaitan_CV.pdf';
 const fullPdfPath = path.join(os.homedir(), 'Documents/CV', pdfName);
 
-/** Adds what the public CV leaves out: phone, email, and job and degree dates. */
+/** Adds what the public CV leaves out: phone, email and degree dates. */
 async function addPrivateDetails(tab: Page, details: PrivateDetails) {
-  const dates = getExperienceDates(rootDir).map((it, index) => ({
-    id: `experience-${index}`,
-    text: getDateRange(it.startDate, it.endDate),
-  }));
+  const dates = getExperienceDates(rootDir)
+    .map((it, index) => ({
+      type: it.type,
+      id: `experience-${index}`,
+      text: getDateRange(it.startDate, it.endDate),
+    }))
+    .filter((it) => it.type === 'education');
 
   await tab.evaluate(
     ({ phone, email }, dates) => {
