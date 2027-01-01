@@ -2,7 +2,7 @@
 name: Erwin Gaitan Ospino
 shortName: Erwin Gaitan
 role: Senior software engineer
-intro: I've built web apps professionally since 2012, mostly with React, TypeScript, Node.js and Next.js. Lately I look for practical uses of AI.
+intro: "I've built web apps since 2012, mostly with React, TypeScript and Node.js. Today I work with AI agents every day: they write much of the code, and I decide what to build, set the direction and check the result. I like orchestrating them and testing new ways of working with AI."
 about: My strength is front-end development. I studied Systems Engineering at Universidad del Norte. Away from code I play chess, basketball and football, and spend time with family and friends. I speak Spanish and English.
 website: https://goerwin.github.io
 github: https://github.com/goerwin
@@ -21,4 +21,4 @@ links:
   ]
 ---
 
-Hello, **I'm Erwin**, a **Senior Software Engineer** with professional experience since **2012**. I specialize in **React**, **JavaScript/TypeScript**, **Node.js**, and **Next.js**, and enjoy exploring practical applications of **AI**.
+Hello, **I'm Erwin**, a **Senior Software Engineer** with professional experience since **2012**. I specialize in **React**, **JavaScript/TypeScript**, **Node.js**, and **Next.js**, and I work with **AI agents** every day.
