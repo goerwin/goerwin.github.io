@@ -26,6 +26,7 @@
     "@types/node": "^26.6.12",
     "pdfjs-dist": "^6.5.438",
     "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "yaml": "^2.9.1"

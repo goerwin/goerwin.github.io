@@ -11,6 +11,7 @@ const types: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
   '.css': 'text/css',
+  '.svg': 'image/svg+xml',
 };
 
 // Like GitHub Pages: /project/name opens project/name.html.
@@ -125,6 +126,22 @@ test('the page leaves the right space for an image before it loads', async () =>
     it.naturalWidth / it.naturalHeight,
   ]);
   assert.equal(ratios[0], ratios[1]);
+  await page.browserContext().close();
+});
+
+test('the browser can show every icon made from the logo', async () => {
+  const page = await openPage();
+  const sizes = await page.$$eval('link[rel$="icon"]', (links) =>
+    Promise.all(
+      links.map(async (link) => {
+        const image = new Image();
+        image.src = (link as HTMLLinkElement).href;
+        await image.decode();
+        return image.naturalWidth;
+      }),
+    ),
+  );
+  assert.deepEqual(sizes, [48, 86, 180]);
   await page.browserContext().close();
 });
 
