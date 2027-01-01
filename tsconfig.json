@@ -8,6 +8,10 @@
       "@/*": ["./src/*"]
     }
   },
+  // todo: check if this is still experimental. It lets tsc check .astro files.
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
+  ],
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["out"]
 }
