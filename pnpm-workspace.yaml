@@ -1,0 +1,4 @@
+overrides:
+  # svgo, which Astro uses, asks for versions with known security issues. Remove once it ships newer ones.
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0

@@ -1,0 +1,131 @@
+---
+import { render } from 'astro:content';
+import photo from '@/assets/profilepic.jpg?inline';
+import ExperienceBox from '@/components/ExperienceBox.astro';
+import styles from '@/styles/cv.css?raw';
+import resetStyles from '@/styles/cv-reset.css?raw';
+import { getExperiences, getFile, getProjects } from '@/utils/content';
+
+const beautifyUrl = (url: string) => url.replace(/https:\/\/(www\.)?/, '');
+
+const infoEntry = await getFile('info');
+const info = infoEntry.data;
+const { Content: Introduction } = await render(infoEntry);
+const { Content: AboutMe } = await render(await getFile('about'));
+const experiences = await getExperiences();
+const projects = await Promise.all(
+  (await getProjects()).map(async (it) => ({ ...it, ...(await render(it)) })),
+);
+
+const skillCounts = new Map<string, number>();
+for (const skill of projects.flatMap((it) => it.data.skills)) {
+  skillCounts.set(skill, (skillCounts.get(skill) ?? 0) + 1);
+}
+const skills = [...skillCounts].sort((a, b) => b[1] - a[1]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Erwin_Gaitan_CV</title>
+    <!-- Everything is inside the page, as the PDF is made from this file alone -->
+    <style is:inline set:html={resetStyles}></style>
+    <style is:inline set:html={styles}></style>
+  </head>
+  <body>
+    <div class="cv-container">
+      <section class="cv-container-header">
+        <div class="cv-container-header-image-container">
+          <img alt={info.shortName} src={photo} />
+        </div>
+
+        <div class="cv-container-header-info">
+          <h2>{info.name}</h2>
+          <p>
+            <a href={info.website}>{beautifyUrl(info.website)}</a>
+          </p>
+          <p>
+            <a href={info.linkedin}>{beautifyUrl(info.linkedin)}</a>
+            <span>{' 💻 '}</span>
+            <a href={info.github}>{beautifyUrl(info.github)}</a>
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h1>Introduction</h1>
+        <Introduction />
+      </section>
+
+      <section>
+        <h1>About me</h1>
+        <AboutMe />
+      </section>
+
+      <section>
+        <h1>Languages</h1>
+        <ul>
+          {info.languages.map((it) => <li>{`${it.name} (${it.level})`}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h1>Skills</h1>
+        <p class="skills">{skills.map(([name]) => <span>{`${name} `}</span>)}</p>
+      </section>
+
+      <section>
+        <h1>Education</h1>
+        {
+          experiences.map(
+            (it) =>
+              it.type === 'education' && (
+                <ExperienceBox
+                  id={it.id}
+                  title={it.company}
+                  subtitle={it.title}
+                  link={it.link}
+                  text={it.location}
+                />
+              ),
+          )
+        }
+      </section>
+
+      <section>
+        <h1>Work experience</h1>
+        {
+          experiences.map(
+            (it) =>
+              it.type === 'work' && (
+                <ExperienceBox
+                  id={it.id}
+                  title={it.company}
+                  subtitle={it.position}
+                  link={it.link}
+                  text={it.location}
+                />
+              ),
+          )
+        }
+      </section>
+
+      <section>
+        <h1>Projects</h1>
+        {
+          projects.map(({ data, Content }) => (
+            <ExperienceBox
+              title={data.name}
+              subtitle={data.company}
+              text={data.description}
+            >
+              <Content />
+            </ExperienceBox>
+          ))
+        }
+      </section>
+    </div>
+  </body>
+</html>

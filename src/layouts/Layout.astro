@@ -1,0 +1,34 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Senior Software Engineer with industry experience since 2012.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="version" content={new Date().toISOString()} />
+    <title>
+      {title ? `${title} - Erwin Gaitan` : 'Erwin Gaitan - Senior Software Engineer'}
+    </title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body class="bg-paper text-ink font-sans text-[17px] leading-relaxed antialiased">
+    <main class="mx-auto max-w-172 px-6 pt-[clamp(2.5rem,11vh,7rem)] pb-24">
+      <slot />
+    </main>
+  </body>
+</html>

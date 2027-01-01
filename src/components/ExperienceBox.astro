@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+  subtitle: string;
+  link?: string;
+  text?: string;
+}
+
+const { id, title, subtitle, link, text } = Astro.props;
+---
+
+<div class="experience-box" id={id}>
+  <h2>{title} — <span>{subtitle}</span></h2>
+  {link && <a href={link} target="_blank" rel="noopener">{link}</a>}
+  {text && <p>{text}</p>}
+  {
+    Astro.slots.has('default') && (
+      <div class="experience-box-markdown">
+        <slot />
+      </div>
+    )
+  }
+</div>

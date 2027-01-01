@@ -14,7 +14,7 @@ import { getExperienceDates } from './privacy/experience-dates.mts';
 import { getDateRange } from './src/utils/date.ts';
 
 const rootDir = path.join(process.cwd());
-const nextOutDir = path.join(rootDir, 'out');
+const outDir = path.join(rootDir, 'out');
 const pdfName = 'Erwin_Gaitan_CV.pdf';
 const fullPdfPath = path.join(os.homedir(), 'Documents/CV', pdfName);
 
@@ -71,7 +71,7 @@ async function generatePdf(pdfPath: string, details?: PrivateDetails) {
 
   try {
     const tab = await browser.newPage();
-    const cvHtml = fs.readFileSync(path.join(nextOutDir, 'cv.html'), {
+    const cvHtml = fs.readFileSync(path.join(outDir, 'cv.html'), {
       encoding: 'utf-8',
     });
 
@@ -117,6 +117,6 @@ async function generateFullPdf() {
 if (process.argv.includes('--full')) {
   await generateFullPdf();
 } else {
-  await generatePdf(path.join(nextOutDir, pdfName));
+  await generatePdf(path.join(outDir, pdfName));
   console.log('PDF Generated!');
 }

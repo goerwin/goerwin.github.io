@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import { getFile, getProjects } from '@/utils/content';
+import { getDateRange } from '@/utils/date';
+
+// todo: move expenser app to also a page in here
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const { data: info } = await getFile('info');
+---
+
+<Layout title={data.name} description={data.description}>
+  <a href="/" class="link text-dim">{info.shortName}</a>
+
+  <h1 class="mt-10 text-2xl leading-snug font-medium text-balance">
+    {data.name}{' '}
+    <span class="text-dim text-base font-normal italic">
+      {data.company}
+    </span>
+  </h1>
+  <p class="text-dim">
+    {getDateRange(data.startDate, data.endDate, 'short')}
+  </p>
+  <p class="mt-6 text-pretty">{data.description}</p>
+
+  {
+    
+    data.images && (
+      <div class="mt-8 flex snap-x [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] gap-3 overflow-x-auto pb-4">
+        {data.images.map((src, idx) => (
+          <img
+            src={src}
+            alt={`${data.name}, screen ${idx + 1}`}
+            width="800"
+            height="450"
+            loading="lazy"
+            class="w-[88%] shrink-0 snap-start rounded-md object-cover only:w-full"
+          />
+        ))}
+      </div>
+    )
+  }
+
+  <div class="project-content border-line mt-8 border-t pt-8">
+    <Content />
+  </div>
+
+  <h2 class="text-dim mt-12">Built with</h2>
+  <p class="mt-2 text-pretty">{data.skills.join(', ')}</p>
+</Layout>
