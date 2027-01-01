@@ -85,7 +85,7 @@ experiences:
     {
       type: 'work',
       position: 'Senior Software Engineer',
-      company: 'Godaddy',
+      company: 'GoDaddy',
       link: 'https://www.godaddy.com',
       location: 'Remote',
       startDate: '2024-08-13',

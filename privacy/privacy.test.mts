@@ -16,7 +16,8 @@ const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-privacy-'));
 after(() => fs.rmSync(tempDir, { recursive: true }));
 
 const publicRules = getPublicRules([
-  { startDate: '2012-06-15', endDate: '2014-04-15' },
+  { type: 'work', startDate: '2012-06-15', endDate: '2014-04-15' },
+  { type: 'education', startDate: '2008-01-15', endDate: '2012-12-15' },
 ]);
 
 function makeHome(details?: object) {
@@ -46,6 +47,7 @@ for (const [detail, content] of [
   ['a job or degree date', 'June 2012 - Present'],
   ['a job or degree date', '"key":"Koombea-Fri Jun 15 2012 00:00:00"'],
   ['a job or degree date', '2014-04-15'],
+  ['a job or degree date', 'Jan 2008 - Dec 2012'],
 ] as const) {
   test(`the site check finds ${detail} in: ${content}`, async () => {
     for (const name of ['cv.html', 'cv.txt', 'chunk.js']) {
@@ -54,6 +56,10 @@ for (const [detail, content] of [
     }
   });
 }
+
+test('the site check accepts short job dates', async () => {
+  assert.deepEqual(await scanFile('index.html', 'Jun 2012 - Apr 2014'), []);
+});
 
 test('the site check accepts a CV without private details', async () => {
   const text =

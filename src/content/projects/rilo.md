@@ -1,7 +1,10 @@
 ---
 name: Rilo
 company: 'Koombea'
+startDate: 2013-02
+endDate: 2014-02
 description: Content Management System and tool to create custom and dynamic websites
+summary: "Set up the front end with another engineer, on Angular.js."
 skills:
   ['HTML', 'CSS', 'JavaScript', 'Backbone.js', 'Angular.js', 'Grunt.js', 'Git']
 ---

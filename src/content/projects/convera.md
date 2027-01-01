@@ -1,7 +1,10 @@
 ---
 name: Convera
 company: Globant
+startDate: 2022-10
+endDate: 2023-10
 description: Convera Inc. Fintech solutions
+summary: "Set up the shell app that hosts the micro-frontends of every team, using Module Federation."
 skills:
   [
     'HTML',

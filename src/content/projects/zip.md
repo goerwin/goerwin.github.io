@@ -1,7 +1,10 @@
 ---
 name: Zip
 company: Zip
+startDate: 2024-05
+endDate: 2024-08
 description: Digital financial services company providing fair and seamless payment solutions
+summary: "Built and maintained web pages and reusable components with React, Next.js and Contentful."
 skills:
   [
     'HTML',

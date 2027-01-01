@@ -1,7 +1,10 @@
 ---
 name: DisneyNow
 company: Globant
+startDate: 2018-04
+endDate: 2019-11
 description: Streaming and video platform for Disney Channel, Disney XD and Disney Junior
+summary: "Led the move from PHP and Backbone.js to TypeScript, React and MobX, video player included."
 skills:
   [
     'HTML',

@@ -33,7 +33,7 @@ The phone and email come from `~/.config/goerwin-cv/private.json`. If it doesn't
 
 Two checks stop private details from being published:
 
-- Every build fails if the site or its PDF has an email, a phone, a job date or a similar detail.
+- Every build fails if the site or its PDF has an email, a phone, a degree date, the exact day of a job or a similar detail. Short job dates like "Aug 2024" are fine.
 - Before each push, a Git hook looks for your real phone and email in the new commits and in `out/`. `pnpm install` turns it on, and it needs the file above.
 
 ## Deployment

@@ -1,7 +1,10 @@
 ---
 name: La Tiendecita
 company: Freelancer
+startDate: 2014-04
+endDate: 2014-06
 description: Restaurant website with custom CMS
+summary: "Created the sites and a simple CMS that builds pages from Markdown files."
 skills: ['HTML', 'CSS', 'JavaScript', 'Git', 'Grunt.js']
 ---
 

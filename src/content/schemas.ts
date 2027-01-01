@@ -11,33 +11,17 @@ export const GeneralContentSchema = z
 
 export const InfoSchema = z.object({
   name: z.string(),
+  shortName: z.string(),
+  role: z.string(),
+  intro: z.string(),
+  about: z.string(),
   image: z.string(),
   github: z.string(),
   linkedin: z.string(),
   website: z.string(),
   content: z.string(),
   languages: z.array(LanguageSchema),
-  links: z.array(
-    z.intersection(
-      z.object({
-        href: z.string(),
-        title: z.string().optional(),
-        target: z.string().optional(),
-        download: z.boolean().optional(),
-      }),
-      z.union([
-        z.object({
-          type: z.literal('text'),
-          label: z.string(),
-          iconRight: z.string().optional(),
-        }),
-        z.object({
-          type: z.literal('icon'),
-          icon: z.string(),
-        }),
-      ]),
-    ),
-  ),
+  links: z.array(z.object({ label: z.string(), href: z.string() })),
 });
 
 export type Info = z.infer<typeof InfoSchema>;
@@ -47,7 +31,10 @@ export const ProjectSchema = z.object({
   slug: z.string(),
   images: z.array(z.string()).optional(),
   company: z.string(),
+  startDate: dateSchema,
+  endDate: dateSchema.optional(),
   description: z.string().optional(),
+  summary: z.string(),
   content: z.string(),
   skills: z.array(z.string()),
 });

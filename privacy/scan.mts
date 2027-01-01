@@ -13,25 +13,28 @@ const escapeRegExp = (text: string) =>
 
 /** Rules that need no private value, so they can run on GitHub. */
 export function getPublicRules(experiences: ExperienceDates[]): Rule[] {
-  const dates = experiences
-    .flatMap((it) => [it.startDate, it.endDate])
-    .filter((it) => it !== undefined)
-    .flatMap((it) => {
-      const date = new Date(it);
-      const month = date.toLocaleString('en', {
-        month: 'long',
-        timeZone: 'UTC',
-      });
-      const day = String(date.getUTCDate()).padStart(2, '0');
-      const year = date.getUTCFullYear();
+  const dates = experiences.flatMap(({ type, startDate, endDate }) =>
+    [startDate, endDate]
+      .filter((it) => it !== undefined)
+      .flatMap((it) => {
+        const date = new Date(it);
+        const month = date.toLocaleString('en', {
+          month: 'long',
+          timeZone: 'UTC',
+        });
+        const day = String(date.getUTCDate()).padStart(2, '0');
+        const year = date.getUTCFullYear();
+        const shortDate = `${month.slice(0, 3)} ${year}`;
 
-      return [
-        date.toISOString().slice(0, 10),
-        `${month} ${year}`,
-        `${month.slice(0, 3)} ${year}`,
-        `${month.slice(0, 3)} ${day} ${year}`,
-      ];
-    });
+        // The site shows the short dates of jobs, like "Jun 2012".
+        return [
+          date.toISOString().slice(0, 10),
+          `${month} ${year}`,
+          shortDate,
+          `${month.slice(0, 3)} ${day} ${year}`,
+        ].filter((text) => type === 'education' || text !== shortDate);
+      }),
+  );
 
   return [
     {

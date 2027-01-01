@@ -1,136 +1,57 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --spacing-timeline-icon-size: 60px;
-  --spacing-timeline-arrow-height: 8px;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 
-  /* These bounce a little, like a spring. */
-  --ease-rise: linear(
-    0,
-    0.125,
-    0.39,
-    0.67,
-    0.895,
-    1.039,
-    1.107,
-    1.119,
-    1.099,
-    1.066,
-    1.033,
-    1.008,
-    0.993,
-    0.986,
-    0.986,
-    0.989,
-    0.993,
-    0.997,
-    1
-  );
-  --ease-wave: linear(
-    0,
-    0.13,
-    0.417,
-    0.731,
-    0.986,
-    1.144,
-    1.205,
-    1.193,
-    1.14,
-    1.074,
-    1.016,
-    0.977,
-    0.959,
-    0.958,
-    0.967,
-    0.981,
-    0.994,
-    1.003,
-    1.008,
-    1.009,
-    1.007,
-    1
-  );
+  /* Each color has its light and dark value. The device picks. */
+  --color-paper: light-dark(#f7f7f6, #0f0f10);
+  --color-ink: light-dark(#1b1b1c, #ecebe9);
+  --color-dim: light-dark(#68686a, #9c9b99);
+  --color-line: light-dark(#dededc, #29292b);
+}
 
-  --animate-pop: pop 200ms ease-in-out backwards;
-  --animate-wave: pop 1050ms var(--ease-wave) 100ms backwards;
-  --animate-rise:
-    fade 300ms cubic-bezier(0.25, 0.1, 0.35, 1) backwards,
-    rise 450ms var(--ease-rise) backwards;
-
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0);
-    }
+@layer base {
+  :root {
+    color-scheme: light dark;
   }
 
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      transform: translateY(100px);
-    }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
   }
 }
 
 @layer components {
+  .link,
+  .project-content a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
   /* Text of a project page, which comes from Markdown. */
   .project-content {
-    max-width: 65ch;
-    color: var(--color-gray-700);
-    font-size: 1rem;
-    line-height: 1.75;
-
     p,
     ul {
-      margin-block: 1.25em;
+      margin-bottom: 1.25em;
     }
 
     ul {
-      padding-inline-start: 1.625em;
+      padding-inline-start: 1.1em;
       list-style-type: disc;
     }
 
     li {
-      margin-block: 0.5em;
-      padding-inline-start: 0.375em;
+      margin-block: 0.4em;
 
       &::marker {
-        color: var(--color-gray-300);
+        color: var(--color-dim);
       }
-    }
-
-    @variant lg {
-      font-size: 1.25rem;
-      line-height: 1.8;
-
-      p,
-      ul {
-        margin-block: 1.2em;
-      }
-
-      ul {
-        padding-inline-start: 1.6em;
-      }
-
-      li {
-        margin-block: 0.6em;
-        padding-inline-start: 0.4em;
-      }
-    }
-
-    > :first-child {
-      margin-top: 0;
-    }
-
-    > :last-child {
-      margin-bottom: 0;
     }
   }
 }

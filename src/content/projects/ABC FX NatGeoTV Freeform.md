@@ -1,7 +1,10 @@
 ---
 name: Disney's ABC/FX/NatGeoTV/Freeform
 company: Globant
+startDate: 2019-11
+endDate: 2021-10
 description: Streaming and video platforms part of Walt Disney's entertainment services
+summary: "Tech lead for five front-end developers, moving each site to a modern stack."
 skills:
   [
     'HTML',

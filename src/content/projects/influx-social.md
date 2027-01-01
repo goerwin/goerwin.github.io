@@ -1,7 +1,10 @@
 ---
 name: Influx Social
 company: Freelancer
+startDate: 2015-04
+endDate: 2016-08
 description: Dashboard tool that helped Instagram users boost their presence on the platform
+summary: "Built the whole front end, with data drawn in D3.js."
 skills:
   [
     'HTML',

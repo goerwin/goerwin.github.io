@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 
-export type ExperienceDates = { startDate: string; endDate?: string };
+export type ExperienceDates = {
+  type: 'work' | 'education';
+  startDate: string;
+  endDate?: string;
+};
 
 /** In file order, which matches the `experience-<n>` ids on the CV page. */
 export function getExperienceDates(rootDir: string): ExperienceDates[] {

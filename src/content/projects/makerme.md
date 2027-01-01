@@ -1,7 +1,10 @@
 ---
 name: Maker.me
 company: Koombea
+startDate: 2014-02
+endDate: 2014-04
 description: Social network for product makers
+summary: "Maintained the Angular.js code and added the features the client asked for."
 skills: ['HTML', 'CSS', 'JavaScript', 'Mocha.js', 'Git']
 ---
 

@@ -7,6 +7,7 @@ import {
   InfoSchema,
   ProjectsSchema,
 } from '@/content/schemas';
+import { getDateRange } from '@/utils/date';
 
 const contentsDir = path.join(process.cwd(), 'src/content');
 
@@ -48,10 +49,12 @@ export async function getExperiences() {
   const contentFile = parseContentFile(fileStr);
   const experiences = ExperiencesSchema.parse(contentFile.data.experiences);
 
-  // The dates are dropped here so no public page can show them. Only the full CV has them.
+  // Public pages only get the month and year of jobs. Only the full CV has the rest.
   return experiences.map(({ startDate, endDate, ...rest }, index) => ({
     ...rest,
     id: `experience-${index}`,
+    dates:
+      rest.type === 'work' ? getDateRange(startDate, endDate, 'short') : '',
   }));
 }
 

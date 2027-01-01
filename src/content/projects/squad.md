@@ -1,7 +1,10 @@
 ---
 name: Squad
 company: Squad Inc
+startDate: 2015-02
+endDate: 2017-06
 description: Brazilian startup with a suite of web and native apps that helped teams improve their presence in social networks
+summary: "Front-end lead. Also built the phone app, first in React Native and then in Swift for iOS."
 skills:
   [
     'HTML',

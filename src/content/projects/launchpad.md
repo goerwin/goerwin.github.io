@@ -1,7 +1,10 @@
 ---
 name: Disney's Launchpad
 company: Globant
+startDate: 2021-10
+endDate: 2022-10
 description: Walt Disney's internal tool for managers and clients used to create custom experiences
+summary: "Tech lead for the migration from AngularJS 1.3 to Angular 12, with the tests it was missing."
 skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Angular.js', 'Java', 'Git']
 ---
 

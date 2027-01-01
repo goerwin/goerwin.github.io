@@ -1,7 +1,10 @@
 ---
 name: Lovely (PegadaCerta)
 company: Freelancer
+startDate: 2014-06
+endDate: 2015-08
 description: Online school for dating
+summary: "Built the main app in React, sign-in with Node.js, and the iOS version in Swift."
 skills:
   [
     'HTML',

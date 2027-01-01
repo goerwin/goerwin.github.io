@@ -1,30 +1,14 @@
-const monthNames = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-export function getFormattedDate(date: string | Date) {
-  const parsedDate = new Date(date);
-
-  const monthName = monthNames[parsedDate.getMonth()];
-  return `${monthName} ${parsedDate.getFullYear()}`;
-}
-
 export function getDateRange(
   startDate: string | Date,
   endDate?: string | Date,
+  month: 'long' | 'short' = 'long',
 ) {
-  return `${getFormattedDate(startDate)} - ${
-    endDate ? getFormattedDate(endDate) : 'Present'
-  }`;
+  const format = (date: string | Date) =>
+    new Date(date).toLocaleString('en', {
+      month,
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+
+  return `${format(startDate)} - ${endDate ? format(endDate) : 'Present'}`;
 }

@@ -1,7 +1,10 @@
 ---
 name: Symphony AI
 company: Fullstack Labs
+startDate: 2023-10
+endDate: 2024-05
 description: AI services for banks including financial crime prevention
+summary: "Led the move from Regraph to D3, drawing users and transactions as a force-directed graph."
 skills:
   [
     'HTML',

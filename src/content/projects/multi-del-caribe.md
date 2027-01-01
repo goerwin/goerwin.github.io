@@ -1,7 +1,10 @@
 ---
 name: Multifinanciera del Caribe
 company: Freelancer
+startDate: 2017-08
+endDate: 2018-01
 description: Cooperative that offers low-interest loans to employees in Colombia
+summary: "The only developer: database, back end, CRM and desktop apps. A larger company later acquired it."
 skills:
   [
     'HTML',
