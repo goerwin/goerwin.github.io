@@ -75,8 +75,7 @@ for (const way of ['the back button', 'the link to the home page']) {
 test('no page is wider than a small phone, even with big text', async () => {
   const pages = fs
     .globSync('**/*.html', { cwd: outDir })
-    .map((it) => `/${it.replace(/(index)?\.html$/, '')}`)
-    .filter((it) => !it.startsWith('/projects')); // these only redirect
+    .map((it) => `/${it.replace(/(index)?\.html$/, '')}`);
   assert.ok(pages.length > 15);
 
   const page = await openPage();
@@ -157,14 +156,4 @@ test('pages print dark text on a device in dark mode', async () => {
   await page.emulateMediaType('print');
   assert.equal(await color(), 'rgb(27, 27, 28)');
   await page.browserContext().close();
-});
-
-test('the old addresses of the project list go to the home page', async () => {
-  for (const pathname of ['/projects', '/projects/2']) {
-    const page = await openPage(pathname);
-    await page.waitForFunction(() => location.pathname === '/', {
-      timeout: 5000,
-    });
-    await page.browserContext().close();
-  }
 });
