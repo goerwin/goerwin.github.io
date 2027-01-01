@@ -17,7 +17,7 @@ const projects = await getProjects();
       alt=""
       width="56"
       height="56"
-      class="rounded-full"
+      class="shrink-0 rounded-full"
     />
     <div class="leading-snug">
       <h1 class="font-medium">{info.shortName}</h1>
@@ -27,11 +27,11 @@ const projects = await getProjects();
 
   <p class="mt-8 text-pretty">{info.intro}</p>
 
-  <ul class="text-dim mt-5 flex gap-6">
+  <ul class="text-dim mt-5 flex flex-wrap gap-x-6">
     {
       info.links.map((it) => (
         <li>
-          <a href={it.href} target="_blank" rel="noopener" class="link">
+          <a href={it.href} target="_blank" rel="noopener" class="link py-2">
             {it.label}
           </a>
         </li>
@@ -45,14 +45,14 @@ const projects = await getProjects();
       {
         jobs.map((it) => (
           <li class="border-line border-t py-4">
-            <div class="flex justify-between gap-5">
+            <div class="flex flex-wrap justify-between gap-x-5">
               <h3>
                 {it.link ? (
                   <a
                     href={it.link}
                     target="_blank"
                     rel="noopener"
-                    class="link decoration-transparent"
+                    class="link py-2 decoration-transparent"
                   >
                     {it.company}
                   </a>
@@ -60,7 +60,7 @@ const projects = await getProjects();
                   it.company
                 )}
               </h3>
-              <p class="text-dim shrink-0">{it.dates}</p>
+              <p class="text-dim">{it.dates}</p>
             </div>
             <p class="text-dim">{it.position}</p>
           </li>

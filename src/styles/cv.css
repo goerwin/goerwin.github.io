@@ -8,13 +8,15 @@ body {
 
 .cv-container {
   --textColor: #555555;
-  --textLighterColor: #555555cc;
+  --textLighterColor: #555555dd;
   --secondaryColor: #2079c7;
 
   margin: 0 auto;
   background-color: #fff;
   color: var(--textColor);
   width: 8in;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.5cm 1.5cm 0;
 }
 

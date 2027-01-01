@@ -13,7 +13,7 @@ skills:
     'TypeScript',
     'React',
     'Redux',
-    'Redux toolkit',
+    'Redux Toolkit',
     'Webpack.js',
     'Storybook',
     'Jest',
@@ -37,7 +37,7 @@ My responsibilities were:
 
 * Discuss and research pros/cons of Micro-frontend vs Monolithic architecture
 * Investigate and create the micro-frontend approach for React applications
-* Implement the micro-frontend approach using Webpack’s module federation
+* Implement the micro-frontend approach using Webpack's module federation
 * Implement features using TypeScript, React, Next and Redux
 * Participate in code review processes for multiple teams
 * Create unit tests and integration tests using React Testing Library

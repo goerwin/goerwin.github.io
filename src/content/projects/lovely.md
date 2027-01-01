@@ -19,10 +19,10 @@ skills:
   ]
 images:
   [
-    '/assets/projects/lovely1.jpeg',
-    '/assets/projects/lovely2.jpeg',
-    '/assets/projects/lovely3.jpeg',
-    '/assets/projects/lovely4.jpeg',
+    '../../assets/projects/lovely1.jpeg',
+    '../../assets/projects/lovely2.jpeg',
+    '../../assets/projects/lovely3.jpeg',
+    '../../assets/projects/lovely4.jpeg',
   ]
 ---
 

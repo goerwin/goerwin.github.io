@@ -10,14 +10,14 @@ const { id, data } = Astro.props.project;
 ---
 
 <a href={`/project/${id}`} class="group border-line block border-t py-4">
-  <div class="justify-between gap-5 sm:flex">
+  <div class="flex-wrap justify-between gap-x-5 sm:flex">
     <h3>
       <span class="link decoration-transparent group-hover:decoration-current">
         {data.name}
       </span>{' '}
       <span class="text-dim text-sm italic">{data.company}</span>
     </h3>
-    <p class="text-dim shrink-0">
+    <p class="text-dim">
       {getDateRange(data.startDate, data.endDate)}
     </p>
   </div>

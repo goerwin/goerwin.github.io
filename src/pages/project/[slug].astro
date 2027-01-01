@@ -35,20 +35,22 @@ const { data: info } = await getFile('info');
   <p class="mt-6 text-pretty">{data.description}</p>
 
   {
-    
     data.images && (
-      <div class="mt-8 flex snap-x [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] gap-3 overflow-x-auto pb-4">
-        {data.images.map((src, idx) => (
+      <section
+        aria-label="Images"
+        tabindex={0}
+        class="mt-8 flex snap-x snap-mandatory [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] gap-3 overflow-x-auto pb-4">
+        {data.images.map((it, idx) => (
           <img
-            src={src}
+            src={it.src}
             alt={`${data.name}, screen ${idx + 1}`}
-            width="800"
-            height="450"
+            width={it.width}
+            height={it.height}
             loading="lazy"
             class="w-[88%] shrink-0 snap-start rounded-md object-cover only:w-full"
           />
         ))}
-      </div>
+      </section>
     )
   }
 

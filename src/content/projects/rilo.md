@@ -19,7 +19,7 @@ My responsibilities were:
 
 - Create the front-end application with Angular.js
 - Create the architecture and managing of pages using Grunt.js
-- Participate on the decision of tech stack chosen
+- Participate in choosing the tech stack
 - Create unit tests and integration tests
 - Attend refinement meetings, daily standups, demo meetings
 - Work with the Design team about requested features

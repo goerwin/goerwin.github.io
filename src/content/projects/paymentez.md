@@ -2,8 +2,8 @@
 name: Paymentez
 description: Platform that managed payments for mobile video games in South America
 summary: "My first job in the industry: responsive landing pages and the subscriptions dashboard."
-skills: [HTML, CSS, JavaScript, JQuery, Git]
-images: [/assets/projects/paymentez1.webp]
+skills: [HTML, CSS, JavaScript, jQuery, Git]
+images: [../../assets/projects/paymentez1.webp]
 company: 'Koombea'
 startDate: 2012-06
 endDate: 2013-02

@@ -4,6 +4,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   outDir: './out',
+  // the old pages of the project list
+  redirects: { '/projects': '/', '/projects/2': '/' },
   // project/name.html, so its address has no slash at the end
   build: { format: 'file' },
   // keeps straight quotes as they are written

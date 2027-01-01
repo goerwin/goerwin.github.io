@@ -13,7 +13,7 @@ skills:
     'TypeScript',
     'React',
     'Redux',
-    'Redux toolkit',
+    'Redux Toolkit',
     'Webpack.js',
     'Storybook',
     'Jest',

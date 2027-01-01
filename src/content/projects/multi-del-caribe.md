@@ -16,7 +16,7 @@ skills:
     'Node.js',
     'Electron.js',
     'Jest',
-    'Wordpress',
+    'WordPress',
     'PHP',
     'MySQL',
     'Webpack.js',

@@ -37,16 +37,17 @@ const projects = defineCollection({
     pattern: 'projects/*.md',
     generateId: ({ data }) => getSlug(String(data.name)),
   }),
-  schema: z.object({
-    name: z.string(),
-    images: z.array(z.string()).optional(),
-    company: z.string(),
-    startDate: z.coerce.date(),
-    endDate: z.coerce.date().optional(),
-    description: z.string().optional(),
-    summary: z.string(),
-    skills: z.array(z.string()),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      images: z.array(image()).optional(),
+      company: z.string(),
+      startDate: z.coerce.date(),
+      endDate: z.coerce.date().optional(),
+      description: z.string().optional(),
+      summary: z.string(),
+      skills: z.array(z.string()),
+    }),
 });
 
 const experience = z.object({

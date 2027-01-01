@@ -5,7 +5,7 @@ startDate: 2014-02
 endDate: 2014-04
 description: Social network for product makers
 summary: "Maintained the Angular.js code and added the features the client asked for."
-skills: ['HTML', 'CSS', 'JavaScript', 'Mocha.js', 'Git']
+skills: ['HTML', 'CSS', 'JavaScript', 'Angular.js', 'Mocha.js', 'Git']
 ---
 
 I worked on this project for a couple of months, maintaining the existing codebase and implementing client-requested features, mostly in Angular.js.

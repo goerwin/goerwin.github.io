@@ -42,7 +42,6 @@ experiences:
       type: 'work',
       position: 'Senior Front-End Web Developer',
       company: 'Squad Inc',
-      link: 'https://socialsquad.co',
       location: 'São Paulo, Brazil',
       startDate: '2015-02-15',
       endDate: '2017-06-15',

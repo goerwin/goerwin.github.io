@@ -2,13 +2,13 @@
 name: SlideTown
 description: One of the first presentation marketplaces in the world
 summary: "Built the landing pages, the login and parts of the app with Backbone.js."
-skills: ['HTML', 'CSS', 'JavaScript', 'JQuery', 'Backbone.js', 'Git']
+skills: ['HTML', 'CSS', 'JavaScript', 'jQuery', 'Backbone.js', 'Git']
 images:
   [
-    '/assets/projects/slidetown1.jpeg',
-    '/assets/projects/slidetown2.jpeg',
-    '/assets/projects/slidetown3.jpeg',
-    '/assets/projects/slidetown4.jpeg',
+    '../../assets/projects/slidetown1.jpeg',
+    '../../assets/projects/slidetown2.jpeg',
+    '../../assets/projects/slidetown3.jpeg',
+    '../../assets/projects/slidetown4.jpeg',
   ]
 company: 'Koombea'
 startDate: 2012-11

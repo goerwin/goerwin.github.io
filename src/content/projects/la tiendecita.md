@@ -8,7 +8,7 @@ summary: "Created the sites and a simple CMS that builds pages from Markdown fil
 skills: ['HTML', 'CSS', 'JavaScript', 'Git', 'Grunt.js']
 ---
 
-“Tiendecita.co” was a freelance project I worked on for local entrepreneurs in Colombia. The goal was to create a website for multiple restaurants with a custom, easy-to-use CMS.
+"Tiendecita.co" was a freelance project I worked on for local entrepreneurs in Colombia. The goal was to create a website for multiple restaurants with a custom, easy-to-use CMS.
 
 I handled the architecture and setup, using HTML, CSS, JavaScript, and a basic CMS that generated page content from Markdown files.
 

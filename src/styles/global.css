@@ -13,6 +13,10 @@
 @layer base {
   :root {
     color-scheme: light dark;
+
+    @media print {
+      color-scheme: light;
+    }
   }
 
   :focus-visible {
